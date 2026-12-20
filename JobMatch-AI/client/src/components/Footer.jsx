@@ -37,7 +37,7 @@ const Footer = () => {
               </span>
             </div>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.86rem', maxWidth: '420px', lineHeight: 1.55 }}>
-              AI-powered hiring platform that matches candidates to jobs by skills, not keywords.
+              AI-assisted hiring platform that matches candidates to jobs on skills, with a labeled keyword fallback.
             </p>
           </div>
 

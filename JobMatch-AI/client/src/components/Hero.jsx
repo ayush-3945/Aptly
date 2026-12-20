@@ -265,10 +265,8 @@ const Hero = () => {
   const [activeTab, setActiveTab] = useState('strong'); // 'strong' | 'moderate' | 'low'
   const currentCandidate = SAMPLE_CANDIDATES[activeTab];
 
-  const cardRef = useRef(null);
-  const [isCardInView, setIsCardInView] = useState(false);
-  const [displayScore, setDisplayScore] = useState(0);
-  const [barsFilled, setBarsFilled] = useState(false);
+  const prevScoreRef = useRef(SAMPLE_CANDIDATES.strong.targetScore);
+  const [displayScore, setDisplayScore] = useState(SAMPLE_CANDIDATES.strong.targetScore);
 
   // 2. "How It Works" Auto-Advance State
   const [activeStep, setActiveStep] = useState(0);
@@ -313,60 +311,42 @@ const Hero = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Card In-View Observer for Count-Up Trigger
+  // Smooth Score Transition Between Archetype Tabs (renders final value immediately on mount; never shows 0% Fit)
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsCardInView(true);
-        }
-      },
-      { threshold: 0.25 }
-    );
+    const target = currentCandidate.targetScore;
+    const startVal = prevScoreRef.current;
+    if (startVal === target) return;
 
-    if (cardRef.current) {
-      observer.observe(cardRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Animated Count-Up & Sub-Score Progress Fill
-  useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
-      setDisplayScore(currentCandidate.targetScore);
-      setBarsFilled(true);
-      return;
+      prevScoreRef.current = target;
+      const frame = requestAnimationFrame(() => setDisplayScore(target));
+      return () => cancelAnimationFrame(frame);
     }
 
-    if (!isCardInView) return;
-
-    setBarsFilled(false);
-    setDisplayScore(0);
-
-    const target = currentCandidate.targetScore;
-    const duration = 750; // ms
+    const duration = 450; // ms
     const startTime = performance.now();
-
     let animationFrame;
+
     const step = (now) => {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      const ease = 1 - Math.pow(1 - progress, 3); // Ease out cubic
-      setDisplayScore(Math.round(ease * target));
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const nextVal = Math.round(startVal + (target - startVal) * ease);
+      prevScoreRef.current = nextVal;
+      setDisplayScore(nextVal);
 
       if (progress < 1) {
         animationFrame = requestAnimationFrame(step);
       } else {
+        prevScoreRef.current = target;
         setDisplayScore(target);
-        setBarsFilled(true);
       }
     };
 
     animationFrame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(animationFrame);
-  }, [isCardInView, activeTab]);
+  }, [activeTab, currentCandidate.targetScore]);
 
   // "How It Works" Auto-Advance (Every 3 seconds, paused on hover)
   useEffect(() => {
@@ -524,7 +504,7 @@ const Hero = () => {
               lineHeight: 1.6,
             }}
           >
-            Aptly.AI scores candidates on real skills, not just keywords, and shows them exactly what to improve.
+            Aptly.AI scores candidates on skills, experience, domain and education, and shows exactly what to improve. If the AI is unavailable, it falls back to a keyword matcher and says so.
           </p>
 
           {/* Built with Strip - Appears only once */}
@@ -672,7 +652,7 @@ const Hero = () => {
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
               <Sliders size={14} color="var(--accent-teal)" />
-              <span style={{ fontWeight: 600 }}>Interactive candidate archetypes:</span>
+              <span style={{ fontWeight: 600 }}>Try an example:</span>
             </div>
 
             <div
@@ -736,7 +716,6 @@ const Hero = () => {
 
           {/* Sample Card */}
           <div
-            ref={cardRef}
             id="sample-evaluation-panel"
             role="tabpanel"
             aria-labelledby={`tab-${activeTab}`}
@@ -894,7 +873,7 @@ const Hero = () => {
                   <div style={{ height: '5px', background: 'var(--border-default)', borderRadius: '3px', overflow: 'hidden' }}>
                     <div
                       style={{
-                        width: barsFilled ? `${currentCandidate.subScores.skills}%` : '0%',
+                        width: `${currentCandidate.subScores.skills}%`,
                         height: '100%',
                         background: 'var(--accent-teal)',
                         borderRadius: '3px',
@@ -913,7 +892,7 @@ const Hero = () => {
                   <div style={{ height: '5px', background: 'var(--border-default)', borderRadius: '3px', overflow: 'hidden' }}>
                     <div
                       style={{
-                        width: barsFilled ? `${currentCandidate.subScores.experience}%` : '0%',
+                        width: `${currentCandidate.subScores.experience}%`,
                         height: '100%',
                         background: 'var(--accent-teal)',
                         borderRadius: '3px',
@@ -932,7 +911,7 @@ const Hero = () => {
                   <div style={{ height: '5px', background: 'var(--border-default)', borderRadius: '3px', overflow: 'hidden' }}>
                     <div
                       style={{
-                        width: barsFilled ? `${currentCandidate.subScores.domain}%` : '0%',
+                        width: `${currentCandidate.subScores.domain}%`,
                         height: '100%',
                         background: 'var(--accent-teal)',
                         borderRadius: '3px',
@@ -951,7 +930,7 @@ const Hero = () => {
                   <div style={{ height: '5px', background: 'var(--border-default)', borderRadius: '3px', overflow: 'hidden' }}>
                     <div
                       style={{
-                        width: barsFilled ? `${currentCandidate.subScores.education}%` : '0%',
+                        width: `${currentCandidate.subScores.education}%`,
                         height: '100%',
                         background: 'var(--accent-teal)',
                         borderRadius: '3px',
@@ -1200,7 +1179,7 @@ const Hero = () => {
             <div
               tabIndex={0}
               role="button"
-              aria-label={`Step 2: AI Semantic Matching${activeStep === 1 ? ' (selected)' : ''}`}
+              aria-label={`Step 2: AI Skill Matching${activeStep === 1 ? ' (selected)' : ''}`}
               onClick={() => setActiveStep(1)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -1261,7 +1240,7 @@ const Hero = () => {
                 </span>
               </div>
               <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '0.4rem', color: 'var(--text-primary)' }}>
-                2. AI Semantic Matching
+                2. AI Skill Matching
               </h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.86rem', lineHeight: 1.55, margin: 0 }}>
                 Evaluates your real skills, project depth, and experience against role requirements.
@@ -1860,10 +1839,10 @@ const Hero = () => {
               <Zap size={18} color="var(--accent-teal)" />
             </div>
             <h3 style={{ fontSize: '1.05rem', marginBottom: '0.35rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-              Semantic Parsing
+              Skill-based Matching
             </h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.86rem', lineHeight: 1.55, margin: 0 }}>
-              Extracts technical skills and experience without blind keyword rejections.
+              Scores skills, experience, domain and education instead of only counting keywords.
             </p>
           </div>
 
@@ -1895,7 +1874,7 @@ const Hero = () => {
               Actionable Skill Gaps
             </h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.86rem', lineHeight: 1.55, margin: 0 }}>
-              Shows candidates exact skill alignment and personalized learning roadmaps.
+              Shows candidates exact skill alignment and tips for each missing skill.
             </p>
           </div>
 
