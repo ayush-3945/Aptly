@@ -1243,7 +1243,7 @@ const Hero = () => {
                 2. AI Skill Matching
               </h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.86rem', lineHeight: 1.55, margin: 0 }}>
-                Evaluates your real skills, project depth, and experience against role requirements.
+                Scores your skills, experience, domain and education against the role requirements.
               </p>
             </div>
 
