@@ -1,16 +1,17 @@
-# Exclude from language stats
-node_modules/ linguist-vendored
-dist/ linguist-vendored
-build/ linguist-vendored
-public/ linguist-documentation
+# Exclude build artifacts and vendored bundles from language stats
+**/node_modules/** linguist-vendored
+**/dist/** linguist-vendored
+**/build/** linguist-vendored
 *.min.js linguist-vendored
 
-# Mark generated files
-package-lock.json linguist-generated
-yarn.lock linguist-generated
+# Exclude non-source documentation and LaTeX files from language stats
+*.tex linguist-documentation
+*.cls linguist-documentation
+*.sty linguist-documentation
+*.bst linguist-documentation
+JobMatch-AI/docs/** linguist-documentation
+**/public/** linguist-documentation
 
-# Explicit language overrides
-*.js linguist-language=TypeScript
-*.jsx linguist-language=TypeScript
-*.css linguist-language=CSS
-*.json linguist-language=JSON
+# Mark generated lockfiles
+**/package-lock.json linguist-generated
+yarn.lock linguist-generated

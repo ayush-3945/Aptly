@@ -11,6 +11,10 @@ jobs:
     name: Validate Full-Stack & AI Pipeline
     runs-on: ubuntu-latest
 
+    env:
+      NODE_ENV: test
+      JWT_SECRET: ci-test-secret-minimum-32-characters-long
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -34,12 +38,12 @@ jobs:
       - name: Install Backend Dependencies
         run: |
           cd $PROJECT_DIR
-          npm ci || npm install
+          npm ci
 
-      - name: Run Backend Health Check Suite
+      - name: Run Backend Test Suites
         run: |
           cd $PROJECT_DIR
-          npm run test:health
+          npm test
 
       - name: Run AI ATS Evaluation Benchmark Suite
         run: |
@@ -49,7 +53,12 @@ jobs:
       - name: Install Frontend Client Dependencies
         run: |
           cd $PROJECT_DIR/client
-          npm ci || npm install
+          npm ci
+
+      - name: Lint Frontend Client
+        run: |
+          cd $PROJECT_DIR/client
+          npm run lint
 
       - name: Build Frontend Client
         run: |
@@ -59,8 +68,8 @@ jobs:
       - name: Full-Stack CI Success Summary
         run: |
           echo "===================================================="
-          echo "🎉 All Full-Stack CI Checks Passed Successfully!"
-          echo " - Backend Health Telemetry: PASSED (HTTP 200)"
-          echo " - AI ATS Evaluation Benchmarks: PASSED (100%)"
-          echo " - Vite Frontend Production Build: PASSED"
+          echo "All Full-Stack CI Checks Passed Successfully!"
+          echo " - Backend Test Suites (security, health, quickmatch, analytics, scorejd): PASSED"
+          echo " - AI ATS Evaluation Benchmarks: PASSED"
+          echo " - Frontend Lint & Vite Production Build: PASSED"
           echo "===================================================="

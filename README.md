@@ -3,8 +3,8 @@
 Skill-based ATS, job description scorer, Kanban hiring pipeline, and recruitment analytics built with React 19, Express 5, MongoDB, and Google Gemini 2.5 Flash.
 
 [![CI Full-Stack Verification](https://github.com/ayush-3945/Aptly/actions/workflows/ci.yml/badge.svg)](https://github.com/ayush-3945/Aptly/actions/workflows/ci.yml)
-[![Live Demo](https://img.shields.io/badge/Vercel-Live%20Demo-000000?style=flat-square&logo=vercel)](https://aptly-zeta.vercel.app)
-[![Node.js 20+](https://img.shields.io/badge/Node.js-20+-339933?style=flat-square&logo=nodedotjs)](https://nodejs.org)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-aptly--zeta.vercel.app-0F6B5C)](https://aptly-zeta.vercel.app)
+[![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
 [![Gemini 2.5 Flash](https://img.shields.io/badge/Google%20Gemini-2.5%20Flash-4285F4?style=flat-square&logo=google)](https://ai.google.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
@@ -21,7 +21,7 @@ Use the 1-click demo buttons on the homepage/login page, or sign in with:
 
 | Role | Email | Password | What You Can Test |
 | :--- | :--- | :--- | :--- |
-| **Recruiter** | `recruiter@aptly.ai` | `password123` | Post jobs with live JD scoring, 6-stage Kanban pipeline, match score filtering, AI interview kit, pipeline analytics |
+| **Recruiter** | `recruiter@aptly.ai` | `password123` | Post jobs with live JD scoring, per-job 6-stage Kanban pipeline, AI interview kit, pipeline analytics |
 | **Candidate** | `candidate@aptly.ai` | `password123` | Browse jobs, view profile skill overlap, upload/parse PDF resume, preview fit score, apply and track stages |
 
 ---
