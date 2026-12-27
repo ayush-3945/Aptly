@@ -41,11 +41,7 @@ app.use(
     origin: (origin, callback) => {
       // Allow requests with no origin (mobile clients, curl, server-to-server) or in whitelist
       const normalizedOrigin = origin ? origin.replace(/\/$/, '') : '';
-      if (
-        !origin ||
-        allowedOrigins.includes(normalizedOrigin) ||
-        /^https:\/\/aptly[a-z0-9-]*\.vercel\.app$/.test(normalizedOrigin)
-      ) {
+      if (!origin || allowedOrigins.includes(normalizedOrigin)) {
         return callback(null, true);
       }
       return callback(new Error(`CORS blocked: Origin ${origin} not permitted by Aptly.AI policy.`));

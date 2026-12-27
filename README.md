@@ -145,7 +145,7 @@ If `client/.env` points `VITE_API_URL` to a remote deployment, override it local
 
 * **HTTP Security Headers:** Express uses `helmet` middleware on the API, and Vercel configures `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy` in `client/vercel.json` (**MDN HTTP Observatory: Grade A+, 115/100**).
 * **Rate Limiting:** General API (`200 req / 15 min`), auth routes (`25 req / 15 min`), AI/resume upload routes (`30 req / 15 min`), and public quick-match (`10 req / 15 min`, 20 KB body cap).
-* **CORS Allowlist:** Explicit origin validation (`localhost`, `CLIENT_URL`, `https://aptly-zeta.vercel.app`, and `https://aptly*.vercel.app` preview origins).
+* **CORS Allowlist:** Explicit origin validation (`localhost`, `CLIENT_URL`, and `https://aptly-zeta.vercel.app`).
 * **Auth & RBAC:** 7-day signed Bearer JWT tokens (`JWT_SECRET`) with `candidateOnly` and `recruiterOnly` route guards.
 * **Upload Validation:** Multer restricts resume uploads to `.pdf` MIME type + extension and a **5 MB** max file size.
 

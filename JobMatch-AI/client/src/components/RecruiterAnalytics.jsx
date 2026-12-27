@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  TrendingUp,
   RefreshCw,
   Clock,
   AlertTriangle,
@@ -310,9 +309,9 @@ const RecruiterAnalytics = () => {
                   color: '#B45309',
                   border: '1px solid rgba(180, 83, 9, 0.3)',
                 }}
-                title="Telemetry rendered from seeded sample portfolio"
+                title="Telemetry rendered from sample/baseline portfolio"
               >
-                Sample data
+                Sample / baseline data
               </span>
             )}
 
@@ -475,11 +474,11 @@ const RecruiterAnalytics = () => {
                 marginTop: '0.65rem',
                 background: '#ECEAE4',
               }}
-              title={`Strong: ${overview.qualityTiers?.[0]?.percentage || 50}%, Moderate: ${overview.qualityTiers?.[1]?.percentage || 37.5}%, Low: ${overview.qualityTiers?.[2]?.percentage || 12.5}%`}
+              title={`Strong: ${overview.qualityTiers?.[0]?.percentage ?? 0}%, Moderate: ${overview.qualityTiers?.[1]?.percentage ?? 0}%, Low: ${overview.qualityTiers?.[2]?.percentage ?? 0}%`}
             >
-              <div style={{ width: `${overview.qualityTiers?.[0]?.percentage || 50}%`, background: '#2D7A3A' }} />
-              <div style={{ width: `${overview.qualityTiers?.[1]?.percentage || 37.5}%`, background: '#B45309' }} />
-              <div style={{ width: `${overview.qualityTiers?.[2]?.percentage || 12.5}%`, background: '#B91C1C' }} />
+              <div style={{ width: `${overview.qualityTiers?.[0]?.percentage ?? 0}%`, background: '#2D7A3A' }} />
+              <div style={{ width: `${overview.qualityTiers?.[1]?.percentage ?? 0}%`, background: '#B45309' }} />
+              <div style={{ width: `${overview.qualityTiers?.[2]?.percentage ?? 0}%`, background: '#B91C1C' }} />
             </div>
           </div>
 
@@ -798,7 +797,7 @@ const RecruiterAnalytics = () => {
             {/* Horizontal Bar Chart for Skills */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {overview.topRequiredSkills?.slice(0, 6).map((s) => {
-                const pct = s.percentOfJobs || 50;
+                const pct = s.percentOfJobs ?? 0;
 
                 return (
                   <div key={s.skill}>
